@@ -1,0 +1,8 @@
+datos/
+__pycache__/
+docs/_render/
+# Solo local: archivos con codigos de cliente (se regeneran con paso2 y paso3) y entregables PPT/Word (docs/generar_docs.py)
+resultados/clientes_min*.csv
+resultados/*.xlsx
+docs/*.pptx
+docs/*.docx

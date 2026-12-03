@@ -1,0 +1,102 @@
+== MIN_MESES_4M = 1
+Oficial AS 2026-10: 55,637 | sin compra 2026 (excluidos): 8,453 | universo (<6 meses 2026): 8,415
+Universo por boca/tipo/grupo:
+ grupo_actual     Hoy Por definir  Hoy con segmento   All
+boca tipo                                               
+GA   Nuevo 2026             3195               873  4068
+     Recurrente              154               908  1062
+LV   Nuevo 2026             1348               400  1748
+     Recurrente               31               171   202
+PA   Nuevo 2026              778               264  1042
+     Recurrente               44               249   293
+All                         5550              2865  8415
+Sin umbral para su (boca, SAP): 77
+QA replica fn_asignar_seg sobre FULL 12m: 100.0000% coincide
+
+Matriz oficial (filas) -> 4m (columnas), todo el universo:
+ seg4m        0 Diamante  1 Oro+  2 Oro  3 Plata  4 Bronce  Sin umbral
+seg_oficial                                                          
+0 Diamante            0       1      1        0         2           0
+1 Oro+                0       2      2        0         8           0
+2 Oro                 0       2      9        9        30           2
+3 Plata               1       6     21       15        93           7
+4 Bronce              0       1     33      150      2414          56
+Por definir           2      21     93      291      5131          12
+
+GA:
+ seg4m        0 Diamante  1 Oro+  2 Oro  3 Plata  4 Bronce  Sin umbral
+seg_oficial                                                          
+0 Diamante            0       1      0        0         0           0
+1 Oro+                0       1      1        0         1           0
+2 Oro                 0       0      3        5        13           2
+3 Plata               0       2     10       13        56           3
+4 Bronce              0       0      6       65      1558          41
+Por definir           1       7     30      138      3165           8
+
+PA:
+ seg4m        0 Diamante  1 Oro+  2 Oro  3 Plata  4 Bronce  Sin umbral
+seg_oficial                                                          
+0 Diamante            0       0      0        0         2           0
+1 Oro+                0       0      0        0         5           0
+2 Oro                 0       2      1        1         7           0
+3 Plata               1       4      4        0        22           2
+4 Bronce              0       1     11       25       413          12
+Por definir           1       6     32       53       729           1
+
+LV:
+ seg4m        0 Diamante  1 Oro+  2 Oro  3 Plata  4 Bronce  Sin umbral
+seg_oficial                                                          
+0 Diamante            0       0      1        0         0           0
+1 Oro+                0       1      1        0         2           0
+2 Oro                 0       0      5        3        10           0
+3 Plata               0       0      7        2        15           2
+4 Bronce              0       0     16       60       443           3
+Por definir           0       8     31      100      1237           3
+
+Resumen:
+                        clientes  ...    ub4_total
+grupo_actual     boca            ...             
+Hoy Por definir  GA      3349.0  ...  1052693.427
+                 LV      1379.0  ...   109833.877
+                 PA       822.0  ...   839349.598
+Hoy con segmento GA      1781.0  ...   508332.260
+                 LV       571.0  ...    74204.862
+                 PA       513.0  ...   476539.724
+
+[6 rows x 6 columns]
+
+Direccion vs oficial por tipo:
+ dir_vs_oficial               Baja  Sale de Por definir  ...  Sube   All
+grupo_actual     tipo                                   ...            
+Hoy Por definir  Nuevo 2026     0                 5321  ...     0  5321
+                 Recurrente     0                  229  ...     0   229
+Hoy con segmento Nuevo 2026    16                    0  ...   184  1537
+                 Recurrente   130                    0  ...    30  1328
+All                           146                 5550  ...   214  8415
+
+[5 rows x 6 columns]
+
+Direccion vs FULL 12m mismo corte (efecto puro de la ventana):
+ dir_vs_full12     Baja  Sale de Por definir  ...  Sube   All
+grupo_actual                                 ...            
+Hoy Por definir      5                 4121  ...   156  5550
+Hoy con segmento    48                  182  ...   179  2865
+All                 53                 4303  ...   335  8415
+
+[3 rows x 7 columns]
+
+Hoy con segmento y cambian: CV por banda:
+ cv_banda
+Volátil (CV > 1)      226
+Estable (CV ≤ 0,5)    110
+Moderado (0,5–1)       86
+NaN                     3
+Name: count, dtype: int64
+pico_share mediana: 0.431 | robustos: 0.816
+                 vb_media   vb_sd  vb_cv  pico_share
+dir_vs_oficial                                      
+Baja               436.26  646.52   1.59        0.78
+Sin segmento 4m      8.07    9.77   1.48         NaN
+Sube              1002.02  480.44   0.50        0.38
+
+UB4 del universo / UB4 total AS: 0.0544
