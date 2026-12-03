@@ -3,3 +3,8 @@ experimento_frecuencia/datos/
 experimento_frecuencia/logs/
 experimento_frecuencia/hallazgos/
 __pycache__/
+_render/
+# Entregables que se quedan solo en local: PPT, Word y la copia del artifact (se regeneran con docs/generar_docs.py)
+**/docs/*.pptx
+**/docs/*.docx
+experimento_frecuencia/informe/index.html

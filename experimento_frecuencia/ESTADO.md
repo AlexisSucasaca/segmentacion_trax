@@ -1,6 +1,6 @@
 # Experimento: frecuencia óptima de actualización de la segmentación — estado
 
-Última actualización: 2026-12-03. Rama `diego-frecuencia-actualizacion` (solo local, sin commits todavía).
+Última actualización: 2026-12-03. Rama `diego-frecuencia-actualizacion` (subida solo como rama; nunca a main).
 
 ## Hecho
 - **Datos:** 16 FULL de producción (cortes 2025-08 → 2026-11) en `acpe-dev-uc-sandbox-aa.dev_segmentacion_frecuencia`. Es un dataset aislado: no se tocó ninguna tabla existente. Costo ≈ 140 GB.
@@ -67,7 +67,8 @@
 ## Entregables
 - **Informe para Alexis** (artefacto privado; compartir desde claude.ai): https://claude.ai/artifact/6V78KjRTn4XiXadXvPSSvF
   - Datos: `paso5_datos_informe.py` → `resultados/informe/*.json` (subidos como archivos fijos).
-  - Copia de la página: `informe/index.html`.
+  - Copia de la página: `informe/index.html` (solo local, no se versiona desde 2026-12-03).
+- **PPT y Word explicativos** (solo local, no se versionan): `docs/generar_docs.py` los genera en `docs/` desde `resultados/informe/*.json`.
 - Excel de SKU con UB negativa 2026: `hallazgos/ub_negativa_sku_2026.xlsx`.
 
 ## Falta
