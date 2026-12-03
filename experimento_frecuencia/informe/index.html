@@ -1,0 +1,526 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+  .fq { max-width: 980px; margin: 0 auto; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .fq h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); line-height: 1.2; margin: 0 0 var(--cds-gap-sm); }
+  .fq h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-xl) 0 var(--cds-gap-sm); }
+  .fq p { line-height: 1.55; margin: 0 0 var(--cds-gap-md); max-width: 75ch; }
+  .fq-lead { font-size: var(--cds-font-size-heading); line-height: 1.45; }
+  .fq-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .fq b[data-draw], .fq span[data-draw] { font-variant-numeric: tabular-nums; }
+  .fq-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--cds-gap-md); margin: var(--cds-gap-lg) 0; }
+  .fq-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); }
+  .fq-card-k { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); line-height: 1.35; }
+  .fq-card-v { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .fq-card-s { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; }
+  .fq-reco { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); margin: var(--cds-gap-lg) 0; }
+  .fq-reco ol { margin: var(--cds-gap-sm) 0 0; padding-left: 1.3em; line-height: 1.55; }
+  .fq-reco li { margin-bottom: var(--cds-gap-xs); }
+  .fq-chart { position: relative; min-height: 300px; width: 100%; margin: var(--cds-gap-sm) 0 var(--cds-gap-xs); }
+  .fq-chart.fq-short { min-height: 240px; }
+  .fq-chart svg { display: block; overflow: visible; }
+  .fq-chart .tick text, .fq-chart .fq-axlab { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+  .fq-chart .domain { stroke: var(--cds-chart-axis); }
+  .fq-chart .tick line { stroke: var(--cds-chart-grid); }
+  .fq-chart .fq-dlabel { font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); fill: var(--color-fg); }
+  .fq-chart .fq-vlabel { font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); fill: var(--color-fg); font-variant-numeric: tabular-nums; }
+  .fq-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); line-height: 1.45; white-space: nowrap; z-index: 2; }
+  .fq-tip strong { display: block; margin-bottom: 2px; }
+  .fq-tip .fq-sw { margin-right: 6px; }
+  .fq-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-lg); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; padding: 0; list-style: none; }
+  .fq-sw { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; background: var(--cds-chart-muted); }
+  .fq-sw-box { height: 10px; width: 10px; }
+  .fq-tablewrap { overflow-x: auto; margin: var(--cds-gap-sm) 0 var(--cds-gap-md); }
+  .fq table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+  .fq th, .fq td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .fq th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .fq td.n, .fq th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fq tr.fq-hl td { background: var(--color-panel); font-weight: var(--cds-font-weight-medium); }
+  .fq details { margin: var(--cds-gap-xl) 0 var(--cds-gap-lg); border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); }
+  .fq summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .fq details ul { line-height: 1.55; padding-left: 1.2em; max-width: 80ch; }
+  .fq details li { margin-bottom: var(--cds-gap-xs); }
+  .fq-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+</style>
+
+<article class="fq" data-read lang="es">
+  <header id="encabezado">
+    <h1 id="titulo">Actualizar la segmentación transaccional cada 3 meses</h1>
+    <p class="fq-lead" id="hallazgo">Pasar el recálculo completo de la segmentación de cada 6 meses, como hoy, a cada 3 meses, sin dejar de incorporar cada mes a los clientes nuevos, baja la proporción de clientes con segmento desactualizado de <b data-draw="v" data-source="politicas" data-field="error_medio" data-where="clave=Ap_ku6" data-fmt="pct1" class="dash-skeleton">—</b> a <b data-draw="v" data-source="politicas" data-field="error_medio" data-where="clave=Ap_ku3" data-fmt="pct1" class="dash-skeleton">—</b>. Recalcular cada mes sería perseguir ruido: <b data-draw="v" data-source="persistencia" data-field="pct_revierte" data-where="meses_despues=1" data-fmt="pct0" class="dash-skeleton">—</b> de las reclasificaciones mensuales se deshacen al mes siguiente.</p>
+    <p class="fq-muted">Backtest con la lógica de producción sobre <span data-draw="v" data-source="alcance" data-field="cortes" data-row="0" data-fmt="int" class="dash-skeleton">—</span> cortes mensuales (<span data-draw="v" data-source="alcance" data-field="primer_corte" data-row="0" data-fmt="text" class="dash-skeleton">—</span> a <span data-draw="v" data-source="alcance" data-field="ultimo_corte" data-row="0" data-fmt="text" class="dash-skeleton">—</span>) y <span data-draw="v" data-source="alcance" data-field="politicas" data-row="0" data-fmt="int" class="dash-skeleton">—</span> políticas de actualización simuladas. Error = % de clientes cuyo segmento publicado difiere del que tendrían si se recalculara ese mes; promedio mensual en horizontes de 12 a 15 meses.</p>
+  </header>
+
+  <section class="fq-cards" id="cifras">
+    <div class="fq-card" id="card-hoy">
+      <p class="fq-card-k">Clientes con segmento desactualizado · práctica actual (FULL cada 6 meses)</p>
+      <p class="fq-card-v"><span data-draw="v" data-source="politicas" data-field="error_medio" data-where="clave=Ap_ku6" data-fmt="pct1" class="dash-skeleton">—</span></p>
+      <p class="fq-card-s">Ponderado por UB: <span data-draw="v" data-source="politicas" data-field="error_ub" data-where="clave=Ap_ku6" data-fmt="pct1" class="dash-skeleton">—</span></p>
+    </div>
+    <div class="fq-card" id="card-propuesta">
+      <p class="fq-card-k">Clientes con segmento desactualizado · recalculando cada 3 meses</p>
+      <p class="fq-card-v"><span data-draw="v" data-source="politicas" data-field="error_medio" data-where="clave=Ap_ku3" data-fmt="pct1" class="dash-skeleton">—</span></p>
+      <p class="fq-card-s">Ponderado por UB: <span data-draw="v" data-source="politicas" data-field="error_ub" data-where="clave=Ap_ku3" data-fmt="pct1" class="dash-skeleton">—</span></p>
+    </div>
+    <div class="fq-card" id="card-ruido">
+      <p class="fq-card-k">Costo: reclasificaciones que se revierten en 3 meses · cada 3 meses</p>
+      <p class="fq-card-v"><span data-draw="v" data-source="politicas" data-field="ruido_3m" data-where="clave=Ap_ku3" data-fmt="pct1" class="dash-skeleton">—</span></p>
+      <p class="fq-card-s">Hoy (cada 6 meses): <span data-draw="v" data-source="politicas" data-field="ruido_3m" data-where="clave=Ap_ku6" data-fmt="pct1" class="dash-skeleton">—</span> · Mensual: <span data-draw="v" data-source="politicas" data-field="ruido_3m" data-where="clave=B_k1" data-fmt="pct1" class="dash-skeleton">—</span></p>
+    </div>
+    <div class="fq-card" id="card-reclasif">
+      <p class="fq-card-k">Clientes reclasificados entre segmentos por año · cada 3 meses</p>
+      <p class="fq-card-v"><span data-draw="v" data-source="politicas" data-field="reclasificaciones_anio" data-where="clave=Ap_ku3" data-fmt="pct1" class="dash-skeleton">—</span></p>
+      <p class="fq-card-s">Hoy: <span data-draw="v" data-source="politicas" data-field="reclasificaciones_anio" data-where="clave=Ap_ku6" data-fmt="pct1" class="dash-skeleton">—</span> · Mensual: <span data-draw="v" data-source="politicas" data-field="reclasificaciones_anio" data-where="clave=B_k1" data-fmt="pct1" class="dash-skeleton">—</span></p>
+    </div>
+  </section>
+
+  <section class="fq-reco" id="recomendacion">
+    <strong>Recomendación</strong>
+    <ol>
+      <li><b>Mantener el proceso mensual</b> (<code>NEXT_MONTH</code>) que incorpora clientes nuevos y los que salen de “Sin asignar”, sin reclasificar al resto.</li>
+      <li><b>Pasar el recálculo de umbrales y segmentos de todos los clientes (FULL) de cada 6 a cada 3 meses.</b> Cuesta más reclasificaciones al año, pero reduce a la mitad los clientes con segmento desactualizado. Las tres reglas de decisión probadas apuntan a 3–4 meses; 3 es la opción robusta cuando el error se pondera por UB.</li>
+      <li><b>Opcional: Golosinera y Lavandería cada 2 meses.</b> Son las bocas que más rápido se desactualizan, y su cambio es señal, no ruido.</li>
+      <li><b>Agregar una guarda de ratios extremos al paso 01</b> antes de cualquier recálculo: un solo ratio contable mal formado reclasificó a miles de clientes en el corte 2026-07.</li>
+    </ol>
+  </section>
+
+  <section id="por-que">
+    <h2 id="h-por-que">Una segmentación se desactualiza porque los clientes se mueven, no tanto los umbrales</h2>
+    <p>Comparando cada FULL con el de 12 meses después, el <b data-draw="v" data-source="curva_desactualizacion" data-field="cambio_total" data-where="meses=12" data-fmt="pct1" class="dash-skeleton">—</b> de los clientes cambió de segmento. Si se mantienen los umbrales y solo se reevalúa a los clientes, cambia el <b data-draw="v" data-source="curva_desactualizacion" data-field="cambio_por_clientes" data-where="meses=12" data-fmt="pct1" class="dash-skeleton">—</b>; si se mantienen los clientes y solo se recalculan los umbrales, apenas el <b data-draw="v" data-source="curva_desactualizacion" data-field="cambio_por_umbrales" data-where="meses=12" data-fmt="pct1" class="dash-skeleton">—</b>. Los umbrales resisten bien el paso del tiempo; lo que hay que capturar es el movimiento de los clientes.</p>
+    <div class="fq-chart" id="chart-curva" data-draw="curva" data-source="curva_desactualizacion"></div>
+    <p class="fq-muted">% de clientes presentes en ambos cortes con segmento distinto, según los meses transcurridos. Promedio de todos los pares de cortes disponibles. La curva congela toda la segmentación, sin proceso mensual; el error de las políticas, más abajo, es menor porque estas incorporan cada mes a los clientes nuevos y promedian todo el intervalo entre recálculos.</p>
+  </section>
+
+  <section id="ruido">
+    <h2 id="h-ruido">Una de cada cinco reclasificaciones mensuales se deshace al mes siguiente</h2>
+    <p>Cada mes cambia de segmento el <b data-draw="v" data-source="composicion_cambio" data-field="cambia" data-row="0" data-fmt="pct1" class="dash-skeleton">—</b> de los clientes. De eso, <b data-draw="v" data-source="composicion_cambio" data-field="incorporacion" data-row="0" data-fmt="pct1" class="dash-skeleton">—</b> son clientes que salen de “Sin asignar” al cumplir 4 meses con compra (un flujo mecánico que el proceso mensual ya resuelve) y <b data-draw="v" data-source="composicion_cambio" data-field="reclasif_un_nivel" data-row="0" data-fmt="pct1" class="dash-skeleton">—</b> son reclasificaciones a un segmento vecino; los saltos de dos niveles o más son apenas <b data-draw="v" data-source="composicion_cambio" data-field="reclasif_dos_o_mas" data-row="0" data-fmt="pct2" class="dash-skeleton">—</b>.</p>
+    <p>Esas reclasificaciones ocurren en el borde entre segmentos, donde la ventana móvil de 12 meses hace oscilar a los clientes: <b data-draw="v" data-source="persistencia" data-field="pct_revierte" data-where="meses_despues=1" data-fmt="pct1" class="dash-skeleton">—</b> vuelve a su segmento anterior al mes siguiente y <b data-draw="v" data-source="persistencia" data-field="pct_revierte" data-where="meses_despues=3" data-fmt="pct1" class="dash-skeleton">—</b> dentro de 3 meses. Después, la reversión crece despacio: es el movimiento normal de cualquier cliente. Actualizar cada mes publicaría cambios que no duran.</p>
+    <div class="fq-chart fq-short" id="chart-persistencia" data-draw="persistencia" data-source="persistencia"></div>
+    <p class="fq-muted">% de las reclasificaciones mensuales entre segmentos asignados que vuelven al segmento anterior, según los meses transcurridos desde el cambio.</p>
+  </section>
+
+  <section id="frecuencia">
+    <h2 id="h-frecuencia">Hasta 3–4 meses, cada punto de error que se acepta elimina varios de ruido</h2>
+    <p>Con incorporación mensual y recálculo completo cada <i>k</i> meses, el error crece de forma casi lineal con <i>k</i>, mientras el ruido cae rápido al principio y luego se aplana. Pasar de 2 a 3 meses evita <b data-draw="v" data-source="codo" data-field="ruido_evitado_por_punto_error" data-where="k=3" data-fmt="num1" class="dash-skeleton">—</b> puntos de ruido por cada punto de error que se agrega; de 3 a 4 meses, <b data-draw="v" data-source="codo" data-field="ruido_evitado_por_punto_error" data-where="k=4" data-fmt="num1" class="dash-skeleton">—</b>; de 4 a 6 meses, solo <b data-draw="v" data-source="codo" data-field="ruido_evitado_por_punto_error" data-where="k=6" data-fmt="num1" class="dash-skeleton">—</b>. Desde ahí, alargar el intervalo cuesta más error del que ahorra en ruido: la práctica actual, 6 meses, ya está pasado ese punto.</p>
+    <div class="fq-chart" id="chart-frecuencia" data-draw="frecuencia" data-source="politicas"></div>
+    <p class="fq-muted">Eje horizontal: meses entre recálculos completos (k = 1 es recalcular todo cada mes). Banda: zona recomendada. Línea punteada: práctica actual.</p>
+  </section>
+
+  <section id="metodos">
+    <h2 id="h-metodos">Entre los métodos probados, la incorporación mensual más recálculo trimestral domina</h2>
+    <p>Con la misma frecuencia de 3 meses, incorporar mensualmente (A′) deja <b data-draw="v" data-source="politicas" data-field="error_medio" data-where="clave=Ap_ku3" data-fmt="pct1" class="dash-skeleton">—</b> de error, frente a <b data-draw="v" data-source="politicas" data-field="error_medio" data-where="clave=B_k3" data-fmt="pct1" class="dash-skeleton">—</b> si se recalcula todo pero los clientes nuevos esperan (B), y <b data-draw="v" data-source="politicas" data-field="error_medio" data-where="clave=A_kc3" data-fmt="pct1" class="dash-skeleton">—</b> si los umbrales nunca se recalculan (A). Reevaluar a todos los clientes cada mes con umbrales trimestrales (C) baja el error a <b data-draw="v" data-source="politicas" data-field="error_medio" data-where="clave=C_kc1_ku3" data-fmt="pct1" class="dash-skeleton">—</b>, pero reclasifica al <b data-draw="v" data-source="politicas" data-field="reclasificaciones_anio" data-where="clave=C_kc1_ku3" data-fmt="pct1" class="dash-skeleton">—</b> de los clientes al año con <b data-draw="v" data-source="politicas" data-field="ruido_3m" data-where="clave=C_kc1_ku3" data-fmt="pct1" class="dash-skeleton">—</b> de ruido. El disparador por deriva (D′) no mejora al calendario: la deriva crece tan regular que, con un umbral de 6%, recalcula justo cada 3 meses y da el mismo resultado.</p>
+    <div class="fq-tablewrap">
+      <table id="tabla-metodos" data-source="politicas" data-row-key="clave">
+        <thead><tr>
+          <th data-field="metodo">Método</th>
+          <th data-field="politica">Política</th>
+          <th class="n" data-field="error_medio">Error</th>
+          <th class="n" data-field="error_ub">Error ponderado por UB</th>
+          <th class="n" data-field="reclasificaciones_anio">Reclasificados por año</th>
+          <th class="n" data-field="ruido_3m">Ruido a 3 meses</th>
+          <th class="n" data-field="recalculos_umbral_anio">Recálculos completos por año</th>
+        </tr></thead>
+        <tbody data-draw="tabla-metodos"></tbody>
+      </table>
+    </div>
+    <p class="fq-muted">A: umbrales fijos, clientes reevaluados cada k. A′: proceso mensual actual + FULL cada k. B: FULL cada k, sin proceso mensual. C: clientes cada mes, umbrales cada k. D / D′: FULL cuando el desvío supera un umbral τ. Fila resaltada: recomendación. A′ k=6 es la práctica actual; A′ sin FULL se muestra solo como referencia.</p>
+  </section>
+
+  <section id="reglas">
+    <h2 id="h-reglas">Tres reglas de decisión distintas apuntan a 3–4 meses</h2>
+    <p>El criterio no se fijó de antemano: se aplicaron tres reglas sobre la familia A′, cada una midiendo el error por clientes y ponderado por UB, para ver si coincidían. Todas las variantes caen entre 2 y 4 meses, y casi todas en 3 o 4; solo la pérdida combinada con peso 1 ponderada por UB da 2.</p>
+    <div class="fq-tablewrap">
+      <table id="tabla-reglas" data-source="reglas" data-row-key="id">
+        <thead><tr>
+          <th data-field="regla">Regla</th>
+          <th data-field="criterio">Criterio</th>
+          <th data-field="metrica">Error medido en</th>
+          <th class="n" data-field="k">Meses óptimos</th>
+        </tr></thead>
+        <tbody data-draw="tabla-reglas"></tbody>
+      </table>
+    </div>
+    <p class="fq-muted">Reclasificaciones ruidosas = reclasificaciones por cliente al año × % que se revierte en 3 meses.</p>
+  </section>
+
+  <section id="bocas">
+    <h2 id="h-bocas">Golosinera y Lavandería se desactualizan casi el doble de rápido, y no es ruido</h2>
+    <p>Tres meses después de un recálculo, Golosinera tiene <b data-draw="v" data-source="por_boca" data-field="error_a_3_meses" data-where="vs2=GO" data-fmt="pct1" class="dash-skeleton">—</b> de clientes desactualizados y Lavandería <b data-draw="v" data-source="por_boca" data-field="error_a_3_meses" data-where="vs2=LV" data-fmt="pct1" class="dash-skeleton">—</b>, frente a <b data-draw="v" data-source="por_boca" data-field="error_a_3_meses" data-where="vs2=BO" data-fmt="pct1" class="dash-skeleton">—</b> en Bodega. Sus reclasificaciones se revierten en la misma proporción que las demás (<b data-draw="v" data-source="por_boca" data-field="revierte_3m" data-where="vs2=GO" data-fmt="pct0" class="dash-skeleton">—</b> y <b data-draw="v" data-source="por_boca" data-field="revierte_3m" data-where="vs2=LV" data-fmt="pct0" class="dash-skeleton">—</b>, frente a <b data-draw="v" data-source="por_boca" data-field="revierte_3m" data-where="vs2=BO" data-fmt="pct0" class="dash-skeleton">—</b>): el cambio extra es real. Recalcular solo esas dos bocas cada 2 meses baja su error promedio de <b data-draw="v" data-source="por_boca" data-field="error_aprima_k3" data-where="vs2=GO" data-fmt="pct1" class="dash-skeleton">—</b> a <b data-draw="v" data-source="por_boca" data-field="error_aprima_k3_golv2" data-where="vs2=GO" data-fmt="pct1" class="dash-skeleton">—</b> en Golosinera y de <b data-draw="v" data-source="por_boca" data-field="error_aprima_k3" data-where="vs2=LV" data-fmt="pct1" class="dash-skeleton">—</b> a <b data-draw="v" data-source="por_boca" data-field="error_aprima_k3_golv2" data-where="vs2=LV" data-fmt="pct1" class="dash-skeleton">—</b> en Lavandería.</p>
+    <div class="fq-chart fq-short" id="chart-bocas" data-draw="bocas" data-source="por_boca"></div>
+    <p class="fq-muted">% de clientes con segmento distinto 3 meses después de un recálculo completo, por boca de salida (vs2).</p>
+    <div class="fq-tablewrap">
+      <table id="tabla-bocas" data-source="por_boca" data-row-key="vs2">
+        <thead><tr>
+          <th data-field="boca">Boca</th>
+          <th class="n" data-field="clientes_prom">Clientes (promedio)</th>
+          <th class="n" data-field="reclasif_mensual">Reclasificación mensual</th>
+          <th class="n" data-field="revierte_3m">Se revierte en 3 meses</th>
+          <th class="n" data-field="error_aprima_k3">Error · todas cada 3 meses</th>
+          <th class="n" data-field="error_aprima_k3_golv2">Error · Golosinera y Lavandería cada 2 meses</th>
+        </tr></thead>
+        <tbody data-draw="tabla-bocas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="calidad">
+    <h2 id="h-calidad">Hallazgo de calidad: un ratio contable mal formado puede reclasificar a miles de clientes</h2>
+    <p>En el corte 2026-07, los clientes Oro+ saltaron a <b data-draw="v" data-source="calidad_oro_plus" data-field="oro_plus" data-where="corte=2026-07&amp;corrida=original" data-fmt="int" class="dash-skeleton">—</b>, frente a <b data-draw="v" data-source="calidad_oro_plus" data-field="oro_plus" data-where="corte=2026-06&amp;corrida=original" data-fmt="int" class="dash-skeleton">—</b> el mes anterior. La causa: en la ventana de ese corte, la familia B91 (Amaras Amor de Verano, categoría Productos para Peinar) de un DEX de Cusco acumuló una venta de S/ <b data-draw="v" data-source="calidad_ratio" data-field="vb" data-row="0" data-fmt="num2" class="dash-skeleton">—</b> y una utilidad de S/ <b data-draw="v" data-source="calidad_ratio" data-field="ubr" data-row="0" data-fmt="num2" class="dash-skeleton">—</b>. Su ratio de utilidad, <b data-draw="v" data-source="calidad_ratio" data-field="r_ub_aj" data-row="0" data-fmt="num0" class="dash-skeleton">—</b>, pasa todos los filtros del paso 01, vuelve negativa la UB de todo el grupo de ese DEX y empuja a sus clientes a Oro+. Con una guarda de |ratio| ≤ 1,000 el corte vuelve a <b data-draw="v" data-source="calidad_oro_plus" data-field="oro_plus" data-where="corte=2026-07&amp;corrida=con guarda" data-fmt="int" class="dash-skeleton">—</b> clientes Oro+; en los demás cortes esa guarda no excluye nada.</p>
+    <div class="fq-chart fq-short" id="chart-oro" data-draw="oro" data-source="calidad_oro_plus"></div>
+    <p>Otros hallazgos del KPI 2026 (canal DEX, PEN, grupo de precio D1): cada mes entre un octavo y un cuarto de los SKU cierran con UB negativa. En enero, cuatro materiales sin maestro (familias B70 y B71) cargaron S/ <b data-draw="v" data-source="calidad_ajustes_enero" data-field="ub_enero" data-where="material=Total" data-fmt="num0" class="dash-skeleton">—</b> de UB neta con solo S/ <b data-draw="v" data-source="calidad_ajustes_enero" data-field="venta_enero" data-where="material=Total" data-fmt="num0" class="dash-skeleton">—</b> de venta; el resto del año esos mismos materiales suman unos S/ <b data-draw="v" data-source="calidad_ajustes_enero" data-field="ub_mensual_feb_oct" data-where="material=Total" data-fmt="num0" class="dash-skeleton">—</b> de UB al mes. Esa UB quedó en <b data-draw="v" data-source="calidad_ajustes_enero" data-field="codigos" data-where="material=Total" data-fmt="int" class="dash-skeleton">—</b> códigos de cliente, de los cuales <b data-draw="v" data-source="calidad_ajustes_enero" data-field="codigos_en_segmentacion" data-where="material=Total" data-fmt="int" class="dash-skeleton">—</b> son SAP de DEX de la segmentación: no la afectan, porque no cruzan con el sell-out, pero distorsionan cualquier lectura de rentabilidad del canal DEX.</p>
+    <div class="fq-tablewrap">
+      <table id="tabla-ub-negativa" data-source="calidad_ub_negativa" data-row-key="mes">
+        <thead><tr>
+          <th data-field="mes">Mes</th>
+          <th class="n" data-field="skus">SKU con movimiento</th>
+          <th class="n" data-field="skus_ub_negativa">SKU con UB negativa</th>
+          <th class="n" data-field="pct_skus_ub_negativa">% de SKU</th>
+          <th class="n" data-field="ub_negativa">UB negativa (S/)</th>
+        </tr></thead>
+        <tbody data-draw="tabla-ub-negativa"></tbody>
+      </table>
+    </div>
+    <div class="fq-tablewrap">
+      <table id="tabla-ajustes-enero" data-source="calidad_ajustes_enero" data-row-key="material">
+        <thead><tr>
+          <th data-field="material">Material</th>
+          <th data-field="familia">Familia</th>
+          <th class="n" data-field="venta_enero">Venta enero (S/)</th>
+          <th class="n" data-field="ub_enero">UB enero (S/)</th>
+          <th class="n" data-field="ub_enero_en_segmentacion">UB en SAP de la segmentación (S/)</th>
+          <th class="n" data-field="ub_mensual_feb_oct">UB mensual feb–oct (S/)</th>
+        </tr></thead>
+        <tbody data-draw="tabla-ajustes-enero"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="metodologia">
+    <summary>Metodología, supuestos y alcance</summary>
+    <ul>
+      <li><b>Datos.</b> Se corrió la segmentación FULL de producción (mismos SQL, parámetros y compuertas) para cada mes de <span data-draw="v" data-source="alcance" data-field="primer_corte" data-row="0" data-fmt="text" class="dash-skeleton">—</span> a <span data-draw="v" data-source="alcance" data-field="ultimo_corte" data-row="0" data-fmt="text" class="dash-skeleton">—</span>, en un dataset aislado del sandbox, sin tocar tablas existentes. El primer corte posible lo fija el histórico de bocas (<code>cr_cliente_dex_historico</code> empieza en 2025-07). El último corte tiene <span data-draw="v" data-source="alcance" data-field="clientes_ultimo_corte" data-row="0" data-fmt="int" class="dash-skeleton">—</span> clientes.</li>
+      <li><b>Referencia ideal.</b> El FULL de cada mes es la segmentación "correcta" de ese mes. Error de una política = % de clientes cuyo segmento publicado difiere de ese ideal; los clientes nuevos que una política aún no segmentó cuentan como "Sin asignar".</li>
+      <li><b>Réplica.</b> La reevaluación con umbrales congelados (<code>fn_asignar_seg</code>, lógica de <code>REASSIGN</code> y <code>NEXT_MONTH</code>) se replicó en Python; aplicada con los umbrales de su propio corte reproduce el FULL de producción con una coincidencia mínima de <span data-draw="v" data-source="alcance" data-field="coincidencia_replica_min" data-row="0" data-fmt="pct1" class="dash-skeleton">—</span> en todos los cortes.</li>
+      <li><b>Políticas.</b> A, A′, B, C, D y D′ con k = 1, 2, 3, 4, 6, 9 y 12 meses y umbrales de disparo de 1% a 20%. Se simularon desde cada mes de arranque; las comparaciones usan los arranques con al menos 12 meses de horizonte.</li>
+      <li><b>Ruido.</b> Una reclasificación publicada es ruido si, 3 meses después, el ideal devolvió al cliente a su segmento anterior.</li>
+      <li><b>Práctica actual.</b> UB de 12 meses recalculada con un FULL cada 6 meses, e incorporación mensual de clientes nuevos: corresponde a la política A′ con k = 6.</li>
+      <li><b>Supuestos.</b> Sin unificación de nodos (la tabla de nodos solo tiene el periodo 2026-10, con 26 registros). El filtro de clientes activos usa el estado actual, lo que excluye en cortes pasados a clientes hoy inactivos. En A′ la reevaluación por cambio de boca se aproxima como "cambió su grupo vs2". Recalcular solo Golosinera y Lavandería es una aproximación para Lavandería, que comparte el cálculo de Diamante con Panadería y Gastronomía.</li>
+      <li><b>Corrección aplicada.</b> El paso 01 del experimento descarta ratios con |ratio| > 1,000; solo excluye la combinación del corte 2026-07 descrita arriba.</li>
+      <li><b>Reproducibilidad.</b> Código en la rama <code>diego-frecuencia-actualizacion</code>, carpeta <code>experimento_frecuencia/</code> (pasos 0 a 5). El detalle de SKU con UB negativa por mes y DEX está en <code>hallazgos/ub_negativa_sku_2026.xlsx</code>.</li>
+    </ul>
+  </details>
+</article>
+
+<script>
+(function () {
+  const F = {
+    pct0: d3.format('.0%'), pct1: d3.format('.1%'), pct2: d3.format('.2%'),
+    int: d3.format(',d'), num0: d3.format(',.0f'), num1: d3.format(',.1f'), num2: d3.format(',.2f'),
+    text: (v) => String(v)
+  };
+  const ok = (id) => dash.data(id).status === 'ok';
+  const rowsOf = (id) => (ok(id) ? dash.data(id).data : []);
+  const color = (i) => dash.colors[i % dash.colors.length];
+
+  function pick(el, rows) {
+    if (el.dataset.row != null) return rows[+el.dataset.row];
+    const w = el.dataset.where;
+    if (!w) return rows[0];
+    const conds = w.split('&').map((p) => p.split('=').map(decodeURIComponent));
+    return rows.find((r) => conds.every(([k, v]) => String(r[k]) === v));
+  }
+
+  function legend(el, items) {
+    const ul = d3.select(el).append('ul').attr('class', 'fq-legend');
+    items.forEach((it) => {
+      const li = ul.append('li');
+      li.append('span').attr('class', 'fq-sw' + (it.box ? ' fq-sw-box' : '')).style('background', it.color);
+      li.append('span').text(it.label);
+    });
+    return ul.node().offsetHeight + 8;
+  }
+
+  // Cifras sueltas
+  dash.draw('v', (el) => {
+    const d = dash.data(el.dataset.source);
+    if (d.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const r = pick(el, d.data);
+    const v = r ? r[el.dataset.field] : null;
+    el.textContent = v == null ? '—' : (F[el.dataset.fmt] || F.text)(v);
+  });
+
+  function failed(el, id) {
+    const d = dash.data(id);
+    if (d.status === 'ok') return false;
+    el.replaceChildren();
+    if (d.status === 'error') {
+      const p = document.createElement('p'); p.className = 'fq-err'; p.textContent = 'No se pudo cargar este gráfico.'; el.append(p);
+    }
+    return true;
+  }
+
+  function textWidth(svg, cls, txt) {
+    const t = svg.append('text').attr('class', cls).text(txt);
+    const w = t.node().getComputedTextLength();
+    t.remove();
+    return w;
+  }
+
+  // Grafico de lineas con crosshair y tooltip
+  function lineChart(el, o) {
+    el.replaceChildren();
+    const lh = o.series.length > 1 ? legend(el, o.series.map((s, i) => ({ label: s.label || s.short, color: color(s.color ?? i) }))) : 0;
+    const W = Math.max(280, el.clientWidth || 600);
+    const H = el.classList.contains('fq-short') ? 240 : 300;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H)
+      .attr('role', 'img').attr('aria-label', o.aria);
+    const ymax = o.yMax ?? d3.max(o.series, (s) => d3.max(o.rows, (r) => +r[s.field])) * 1.1;
+    const y = d3.scaleLinear().domain([0, ymax]).nice();
+    const yt = y.ticks(5);
+    const left = d3.max(yt, (t) => textWidth(svg, 'fq-axlab', o.yFmt(t))) + 10;
+    const lab = W >= 520 ? d3.max(o.series, (s) => textWidth(svg, 'fq-dlabel', s.short)) + 12 : 8;
+    const m = { top: 14, right: lab, bottom: 40, left };
+    const iw = W - m.left - m.right, ih = H - m.top - m.bottom;
+    const xs = o.rows.map((r) => +r[o.x]);
+    const x = d3.scaleLinear().domain(d3.extent(xs)).range([0, iw]);
+    y.range([ih, 0]);
+    const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`);
+    if (o.band) {
+      g.append('rect').attr('x', x(o.band[0])).attr('width', x(o.band[1]) - x(o.band[0]))
+        .attr('y', 0).attr('height', ih).style('fill', 'var(--cds-chart-muted)').style('opacity', 0.18);
+    }
+    if (o.marker) {
+      g.append('line').attr('x1', x(o.marker.x)).attr('x2', x(o.marker.x)).attr('y1', 0).attr('y2', ih)
+        .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+      g.append('text').attr('class', 'fq-axlab').attr('x', x(o.marker.x) + 4).attr('y', 10).text(o.marker.label);
+    }
+    g.append('g').call(d3.axisLeft(y).tickValues(yt).tickFormat(o.yFmt).tickSize(-iw))
+      .call((a) => a.select('.domain').remove()).selectAll('text').attr('class', 'fq-axlab');
+    g.append('g').attr('transform', `translate(0,${ih})`)
+      .call(d3.axisBottom(x).tickValues(o.xTicks || xs).tickFormat(d3.format('d')).tickSizeOuter(0))
+      .selectAll('text').attr('class', 'fq-axlab');
+    svg.append('text').attr('class', 'fq-axlab').attr('x', m.left + iw / 2).attr('y', H - 4)
+      .attr('text-anchor', 'middle').text(o.xLabel);
+    const ends = [];
+    o.series.forEach((s, i) => {
+      const pts = o.rows.filter((r) => r[s.field] != null);
+      g.append('path').datum(pts).attr('fill', 'none').style('stroke', color(s.color ?? i)).attr('stroke-width', 2)
+        .attr('d', d3.line().x((r) => x(+r[o.x])).y((r) => y(+r[s.field])));
+      g.selectAll(null).data(pts).join('circle').attr('r', 2.5).attr('cx', (r) => x(+r[o.x])).attr('cy', (r) => y(+r[s.field]))
+        .style('fill', color(s.color ?? i));
+      const last = pts[pts.length - 1];
+      if (last) ends.push({ s, y: y(+last[s.field]) });
+    });
+    if (W >= 520) {
+      ends.sort((a, b) => a.y - b.y);
+      for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+      ends.forEach((e) => g.append('text').attr('class', 'fq-dlabel').attr('x', iw + 6).attr('y', e.y).attr('dy', '0.35em').text(e.s.short));
+    }
+    // interaccion
+    const tip = d3.select(el).append('div').attr('class', 'fq-tip').style('display', 'none');
+    const vline = g.append('line').attr('y1', 0).attr('y2', ih).style('stroke', 'var(--cds-chart-reference)').style('display', 'none');
+    const hit = g.append('rect').attr('width', iw).attr('height', ih).attr('fill', 'transparent');
+    const show = (ev) => {
+      const [px] = d3.pointer(ev, g.node());
+      const xv = x.invert(px);
+      const r = o.rows.reduce((a, b) => (Math.abs(+b[o.x] - xv) < Math.abs(+a[o.x] - xv) ? b : a));
+      const cx = x(+r[o.x]);
+      vline.attr('x1', cx).attr('x2', cx).style('display', null);
+      tip.style('display', null).replaceChildren();
+      tip.append('strong').text(o.xTip(r[o.x]));
+      o.series.forEach((s, i) => {
+        if (r[s.field] == null) return;
+        const line = tip.append('div');
+        line.append('span').attr('class', 'fq-sw').style('background', color(s.color ?? i));
+        line.append('span').text(`${s.short}: ${o.yTipFmt(+r[s.field])}`);
+      });
+      const tw = tip.node().offsetWidth;
+      const lx = m.left + cx + 12 + tw > W ? m.left + cx - tw - 12 : m.left + cx + 12;
+      tip.style('left', `${Math.max(0, lx)}px`).style('top', `${lh + m.top}px`);
+    };
+    hit.on('pointermove', show).on('pointerdown', show)
+      .on('pointerleave', () => { tip.style('display', 'none'); vline.style('display', 'none'); });
+  }
+
+  dash.draw('curva', (el) => {
+    if (failed(el, 'curva_desactualizacion')) return;
+    lineChart(el, {
+      rows: rowsOf('curva_desactualizacion'), x: 'meses',
+      series: [
+        { field: 'cambio_total', short: 'Total', label: 'Cambio total' },
+        { field: 'cambio_por_clientes', short: 'Clientes', label: 'Por movimiento de clientes (umbrales fijos)' },
+        { field: 'cambio_por_umbrales', short: 'Umbrales', label: 'Por desplazamiento de umbrales' }
+      ],
+      yFmt: d3.format('.0%'), yTipFmt: d3.format('.1%'),
+      xLabel: 'Meses desde el recálculo', xTip: (v) => `${v} meses después`,
+      aria: 'Líneas: el cambio de segmento crece con los meses; la mayor parte se explica por movimiento de clientes y una parte menor por desplazamiento de umbrales.'
+    });
+  });
+
+  dash.draw('persistencia', (el) => {
+    if (failed(el, 'persistencia')) return;
+    lineChart(el, {
+      rows: rowsOf('persistencia'), x: 'meses_despues',
+      series: [{ field: 'pct_revierte', short: 'Se revierte' }],
+      yFmt: d3.format('.0%'), yTipFmt: d3.format('.1%'),
+      xLabel: 'Meses después de la reclasificación', xTip: (v) => `${v} ${+v === 1 ? 'mes' : 'meses'} después`,
+      aria: 'Línea: cerca de un quinto de las reclasificaciones mensuales se revierte al mes siguiente y la reversión luego crece lentamente.'
+    });
+  });
+
+  dash.draw('frecuencia', (el) => {
+    if (failed(el, 'politicas')) return;
+    const all = rowsOf('politicas');
+    const rows = all.filter((r) => r.clave === 'B_k1' || (r.familia === "A'" && r.k != null))
+      .map((r) => ({ ...r, k: r.clave === 'B_k1' ? 1 : +r.k })).sort((a, b) => a.k - b.k);
+    lineChart(el, {
+      rows, x: 'k', xTicks: rows.map((r) => r.k), band: [3, 4], marker: { x: 6, label: 'Hoy' },
+      series: [
+        { field: 'error_medio', short: 'Error', label: 'Error: clientes con segmento desactualizado' },
+        { field: 'ruido_3m', short: 'Ruido', label: 'Ruido: reclasificaciones que se revierten en 3 meses' }
+      ],
+      yFmt: d3.format('.0%'), yTipFmt: d3.format('.1%'),
+      xLabel: 'Meses entre recálculos completos (k)', xTip: (v) => `Recálculo cada ${v} ${+v === 1 ? 'mes' : 'meses'}`,
+      aria: 'Líneas: al alargar el intervalo el error sube casi linealmente y el ruido baja rápido hasta 3 o 4 meses y luego se aplana.'
+    });
+  });
+
+  dash.draw('bocas', (el) => {
+    if (failed(el, 'por_boca')) return;
+    el.replaceChildren();
+    const rows = rowsOf('por_boca').slice().sort((a, b) => b.error_a_3_meses - a.error_a_3_meses);
+    const W = Math.max(280, el.clientWidth || 600), bh = 26, gap = 8;
+    const H = rows.length * (bh + gap) + 10;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Barras: error a 3 meses por boca; Golosinera y Lavandería casi duplican a las demás.');
+    const fmt = d3.format('.1%');
+    const left = d3.max(rows, (r) => textWidth(svg, 'fq-axlab', r.boca)) + 10;
+    const right = textWidth(svg, 'fq-vlabel', '00.0%') + 10;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.error_a_3_meses)]).range([0, W - left - right]);
+    const g = svg.append('g').attr('transform', `translate(${left},4)`);
+    const tip = d3.select(el).append('div').attr('class', 'fq-tip').style('display', 'none');
+    rows.forEach((r, i) => {
+      const yy = i * (bh + gap);
+      const rapida = r.vs2 === 'GO' || r.vs2 === 'LV';
+      g.append('text').attr('class', 'fq-axlab').attr('x', -8).attr('y', yy + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(r.boca);
+      const bar = g.append('rect').attr('x', 0).attr('y', yy).attr('height', bh).attr('rx', 4)
+        .attr('width', Math.max(2, x(r.error_a_3_meses)))
+        .style('fill', rapida ? color(0) : 'var(--cds-chart-muted)');
+      g.append('text').attr('class', 'fq-vlabel').attr('x', x(r.error_a_3_meses) + 6).attr('y', yy + bh / 2).attr('dy', '0.35em').text(fmt(r.error_a_3_meses));
+      const show = (ev) => {
+        const [px, py] = d3.pointer(ev, el);
+        tip.style('display', null).replaceChildren();
+        tip.append('strong').text(r.boca);
+        tip.append('div').text(`Error a 3 meses: ${fmt(r.error_a_3_meses)}`);
+        tip.append('div').text(`Clientes: ${d3.format(',d')(r.clientes_prom)}`);
+        tip.append('div').text(`Se revierte en 3 meses: ${d3.format('.0%')(r.revierte_3m)}`);
+        const tw = tip.node().offsetWidth;
+        tip.style('left', `${Math.min(px + 12, W - tw)}px`).style('top', `${py + 12}px`);
+      };
+      bar.on('pointermove', show).on('pointerdown', show).on('pointerleave', () => tip.style('display', 'none'));
+    });
+  });
+
+  dash.draw('oro', (el) => {
+    if (failed(el, 'calidad_oro_plus')) return;
+    el.replaceChildren();
+    const rows = rowsOf('calidad_oro_plus').filter((r) => r.corrida === 'original').sort((a, b) => d3.ascending(a.corte, b.corte));
+    legend(el, [{ label: 'Clientes Oro+ por corte (corrida original)', color: color(0), box: true },
+      { label: 'Corte contaminado', color: 'var(--cds-chart-status-critical)', box: true }]);
+    const W = Math.max(280, el.clientWidth || 600), H = 240;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Barras: clientes Oro+ por corte; el corte 2026-07 casi duplica a los demás.');
+    const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.oro_plus) * 1.1]).nice();
+    const left = d3.max(y.ticks(4), (t) => textWidth(svg, 'fq-axlab', d3.format(',d')(t))) + 10;
+    const m = { top: 18, right: 8, bottom: 28, left };
+    const iw = W - m.left - m.right, ih = H - m.top - m.bottom;
+    y.range([ih, 0]);
+    const x = d3.scaleBand().domain(rows.map((r) => r.corte)).range([0, iw]).padding(0.25);
+    const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`);
+    g.append('g').call(d3.axisLeft(y).ticks(4).tickFormat(d3.format(',d')).tickSize(-iw))
+      .call((a) => a.select('.domain').remove()).selectAll('text').attr('class', 'fq-axlab');
+    const every = iw / rows.length < 46 ? 3 : 1;
+    g.append('g').attr('transform', `translate(0,${ih})`)
+      .call(d3.axisBottom(x).tickValues(rows.map((r) => r.corte).filter((_, i) => i % every === 0)).tickSizeOuter(0))
+      .selectAll('text').attr('class', 'fq-axlab');
+    const tip = d3.select(el).append('div').attr('class', 'fq-tip').style('display', 'none');
+    const maxr = rows.reduce((a, b) => (b.oro_plus > a.oro_plus ? b : a));
+    rows.forEach((r) => {
+      const bad = r === maxr;
+      const bar = g.append('rect').attr('x', x(r.corte)).attr('width', x.bandwidth()).attr('y', y(r.oro_plus))
+        .attr('height', ih - y(r.oro_plus)).attr('rx', 3)
+        .style('fill', bad ? 'var(--cds-chart-status-critical)' : color(0));
+      if (bad) g.append('text').attr('class', 'fq-vlabel').attr('x', x(r.corte) + x.bandwidth() / 2).attr('y', y(r.oro_plus) - 5)
+        .attr('text-anchor', 'middle').text(d3.format(',d')(r.oro_plus));
+      const show = (ev) => {
+        const [px, py] = d3.pointer(ev, el);
+        tip.style('display', null).replaceChildren();
+        tip.append('strong').text(`Corte ${r.corte}`);
+        tip.append('div').text(`Oro+: ${d3.format(',d')(r.oro_plus)} de ${d3.format(',d')(r.clientes)} clientes`);
+        const tw = tip.node().offsetWidth;
+        tip.style('left', `${Math.min(px + 12, W - tw)}px`).style('top', `${Math.max(0, py - 40)}px`);
+      };
+      bar.on('pointermove', show).on('pointerdown', show).on('pointerleave', () => tip.style('display', 'none'));
+    });
+  });
+
+  // Tablas
+  function fillTable(tbody, id, rows, cols, key, hl) {
+    tbody.replaceChildren();
+    if (!ok(id)) {
+      if (dash.data(id).status === 'error') {
+        const tr = document.createElement('tr'); const td = document.createElement('td');
+        td.colSpan = cols.length; td.className = 'fq-err'; td.textContent = 'No se pudo cargar esta tabla.';
+        tr.append(td); tbody.append(tr);
+      }
+      return;
+    }
+    rows.forEach((r) => {
+      const tr = document.createElement('tr');
+      tr.dataset.key = encodeURIComponent(r[key]);
+      if (hl && hl(r)) tr.className = 'fq-hl';
+      cols.forEach(([f, fmt]) => {
+        const td = document.createElement('td');
+        if (fmt) td.className = 'n';
+        const v = r[f];
+        td.textContent = v == null ? '—' : (fmt ? F[fmt](v) : String(v));
+        tr.append(td);
+      });
+      tbody.append(tr);
+    });
+  }
+
+  const METODOS = ['Ap_kununca', 'A_kc3', 'B_k1', 'B_k3', 'C_kc1_ku3', 'Dp_tau0060_err', 'Ap_ku3', 'Ap_ku4', 'Ap_ku6'];
+  dash.draw('tabla-metodos', (tb) => {
+    const all = rowsOf('politicas');
+    const rows = METODOS.map((c) => all.find((r) => r.clave === c)).filter(Boolean);
+    fillTable(tb, 'politicas', rows,
+      [['metodo'], ['politica'], ['error_medio', 'pct1'], ['error_ub', 'pct1'], ['reclasificaciones_anio', 'pct1'], ['ruido_3m', 'pct1'], ['recalculos_umbral_anio', 'num1']],
+      'clave', (r) => r.clave === 'Ap_ku3');
+  });
+
+  dash.draw('tabla-reglas', (tb) => {
+    fillTable(tb, 'reglas', rowsOf('reglas'), [['regla'], ['criterio'], ['metrica'], ['k', 'int']], 'id');
+  });
+
+  dash.draw('tabla-bocas', (tb) => {
+    const rows = rowsOf('por_boca').slice().sort((a, b) => b.error_a_3_meses - a.error_a_3_meses);
+    fillTable(tb, 'por_boca', rows,
+      [['boca'], ['clientes_prom', 'int'], ['reclasif_mensual', 'pct1'], ['revierte_3m', 'pct0'], ['error_aprima_k3', 'pct1'], ['error_aprima_k3_golv2', 'pct1']],
+      'vs2', (r) => r.vs2 === 'GO' || r.vs2 === 'LV');
+  });
+
+  dash.draw('tabla-ub-negativa', (tb) => {
+    const rows = rowsOf('calidad_ub_negativa').slice().sort((a, b) => d3.ascending(a.mes, b.mes));
+    fillTable(tb, 'calidad_ub_negativa', rows,
+      [['mes'], ['skus', 'int'], ['skus_ub_negativa', 'int'], ['pct_skus_ub_negativa', 'pct1'], ['ub_negativa', 'num0']], 'mes');
+  });
+
+  dash.draw('tabla-ajustes-enero', (tb) => {
+    fillTable(tb, 'calidad_ajustes_enero', rowsOf('calidad_ajustes_enero'),
+      [['material'], ['familia'], ['venta_enero', 'num0'], ['ub_enero', 'num0'], ['ub_enero_en_segmentacion', 'num0'], ['ub_mensual_feb_oct', 'num0']],
+      'material', (r) => r.material === 'Total');
+  });
+})();
+</script>

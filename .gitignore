@@ -1,0 +1,5 @@
+# Experimento de frecuencia: datos con codigos de cliente y logs locales (no se versionan)
+experimento_frecuencia/datos/
+experimento_frecuencia/logs/
+experimento_frecuencia/hallazgos/
+__pycache__/
