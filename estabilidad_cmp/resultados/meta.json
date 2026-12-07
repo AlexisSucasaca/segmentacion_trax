@@ -1,0 +1,30 @@
+{
+ "cortes": [
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04",
+  "2026-05",
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10",
+  "2026-11"
+ ],
+ "cohorte": 124670,
+ "cmp_ene_total": 133162,
+ "cmp_ene_sin_asignar_excluidos": 8492,
+ "qa_reassign_reproduce_full_ene": 1.0,
+ "cohorte_por_boca": {
+  "BO": 92603,
+  "PM": 25285,
+  "GO": 6782
+ },
+ "cohorte_por_segmento_ene": {
+  "Oro+": 4795,
+  "Oro": 12289,
+  "Plata": 24985,
+  "Bronce": 82601
+ }
+}

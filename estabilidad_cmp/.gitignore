@@ -1,0 +1,6 @@
+# Entregables y renders: solo en local
+docs/*.pptx
+docs/*.docx
+docs/_render/
+resultados/*.xlsx
+__pycache__/
